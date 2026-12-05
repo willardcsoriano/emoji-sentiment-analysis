@@ -40,14 +40,14 @@ def test_lint_review_ruff_version_matches_requirements():
 
 def test_shared_workflow_callers_pin_one_release():
     """Every caller of the shared workflows pins the same exact release tag."""
-    tags = {}
-    for path in sorted(WORKFLOWS.glob("*.yml")):
-        for ref in re.findall(rf"uses:\s*{re.escape(SHARED_REPO)}/\S+@(\S+)", path.read_text()):
-            tags[path.name] = ref
+    pins = []  # (file, ref) for every call, so two calls in one file are both checked
+    for path in sorted([*WORKFLOWS.glob("*.yml"), *WORKFLOWS.glob("*.yaml")]):
+        pattern = rf"uses:\s*[\"']?{re.escape(SHARED_REPO)}/[^@\s\"']+@([^\s\"'#]+)"
+        pins += [(path.name, ref) for ref in re.findall(pattern, path.read_text())]
 
-    assert tags, f"no workflow calls a shared workflow from {SHARED_REPO}"
-    for name, ref in tags.items():
+    assert pins, f"no workflow calls a shared workflow from {SHARED_REPO}"
+    for name, ref in pins:
         assert re.fullmatch(r"v\d+\.\d+\.\d+", ref), (
             f"{name} pins {ref!r}, not an exact vX.Y.Z tag"
         )
-    assert len(set(tags.values())) == 1, f"callers pin different releases: {tags}"
+    assert len({ref for _, ref in pins}) == 1, f"callers pin different releases: {pins}"
