@@ -4,8 +4,8 @@
 Main Sidebar Container
 
 Layout role:
-- Secondary column within the primary workspace grid.
-- Sits adjacent to the R&D pipeline visualization.
+- Secondary panel in the single-column page.
+- Follows the R&D pipeline visualization, at full width.
 
 Pipeline relationship:
 - Provides contextual artifacts that complement the active pipeline stages.
@@ -19,17 +19,15 @@ Typical contents:
 - System diagnostics
 
 Layout behavior:
-- Sticky on large screens for persistent visibility.
-- Scroll-independent from the main pipeline column.
-- Collapses into full-width flow on mobile.
+- Stacks below the pipeline at every screen size; the page is one
+  narrow column (max-w-3xl in index.html).
 
 Design principles:
 - Informational, not interactive-heavy.
 - Quick-reference surfaces vs deep exploration panels.
 -->
 <aside
-    class="col-span-1 md:col-span-12 lg:col-span-5
-           space-y-8 lg:sticky lg:top-8 h-fit"
+    class="space-y-8"
 >
 
     <!--
