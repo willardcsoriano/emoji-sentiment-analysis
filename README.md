@@ -3,7 +3,7 @@
 A lexicon-augmented NLP pipeline for sentiment inference on emoji-enriched social media text.
 
 **Live Deployment:**
-[https://willardcsoriano.dev/projects/emoji-sentiment-analysis/](https://willardcsoriano.dev/projects/emoji-sentiment-analysis/)
+[https://willardcsoriano.dev/projects/emoji/](https://willardcsoriano.dev/projects/emoji/)
 
 > ⚠️ **Heads up:** This service is deployed serverlessly on Google Cloud Run.
 > If the endpoint hasn't been called recently, the first request may take
@@ -61,7 +61,7 @@ The system is fully reproducible — spanning data ingestion, feature engineerin
 
 Try the deployed inference interface:
 
-**[https://willardcsoriano.dev/projects/emoji-sentiment-analysis/](https://willardcsoriano.dev/projects/emoji-sentiment-analysis/)**
+**[https://willardcsoriano.dev/projects/emoji/](https://willardcsoriano.dev/projects/emoji/)**
 
 Features:
 
